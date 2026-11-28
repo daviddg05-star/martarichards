@@ -661,7 +661,7 @@
           <polyline points="7 10 12 15 17 10"/>
           <line x1="12" y1="15" x2="12" y2="3"/>
         </svg>
-        GUARDAR CONTACTO (.VCF)
+        SAVE CONTACT (.VCF)
       </button>
 
       <!-- 2. Book a Free Introductory Consultation -->
@@ -678,7 +678,7 @@
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            DESCARGAR QR
+            DOWNLOAD QR
           </button>
           <button type="button" class="btn-qr-preview" onclick="openQrModal()" title="Ver código QR en pantalla" aria-label="Ver código QR">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -695,7 +695,7 @@
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
           </svg>
-          COMPARTIR
+          SHARE
         </button>
       </div>
     </section>
@@ -720,12 +720,12 @@
 
       <form class="form-stack" id="consultForm" onsubmit="submitConsultForm(event)">
         <div class="field-wrap">
-          <label for="fName">Nombre *</label>
+          <label for="fName">Name *</label>
           <input type="text" id="fName" name="Nombre" placeholder="Your full name" required />
         </div>
 
         <div class="field-wrap">
-          <label for="fPhone">Teléfono *</label>
+          <label for="fPhone">Phone *</label>
           <input type="tel" id="fPhone" name="Telefono" placeholder="+(44) 700 000 0000" required />
         </div>
 
@@ -735,17 +735,17 @@
         </div>
 
         <div class="field-wrap">
-          <label for="fSubject">Asunto / Objetivo *</label>
+          <label for="fSubject">Subject / Objective *</label>
           <input type="text" id="fSubject" name="Asunto" value="Free Introductory Consultation" required />
         </div>
 
         <div class="field-wrap">
-          <label for="fMessage">Mensaje *</label>
+          <label for="fMessage">Message *</label>
           <textarea id="fMessage" name="Mensaje" rows="3" placeholder="Tell me briefly about your goals and preferred availability..." required></textarea>
         </div>
 
         <button type="submit" class="btn-book-taupe" id="btnSubmitConsult" style="margin-top:4px;">
-          ENVIAR SOLICITUD
+          SEND REQUEST
         </button>
       </form>
     </div>
@@ -766,7 +766,7 @@
           <canvas id="qrCanvas" width="220" height="220"></canvas>
         </div>
         <button type="button" class="btn-book-taupe" onclick="downloadQR()">
-          DESCARGAR QR EN PNG
+          DOWNLOAD QR AS PNG
         </button>
       </div>
     </div>
@@ -776,30 +776,30 @@
   <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeAdminModal()">
     <div class="modal-box">
       <div class="modal-top">
-        <h2 class="modal-title">Editar Tarjeta</h2>
+        <h2 class="modal-title">Edit Card</h2>
         <button type="button" class="modal-close" onclick="closeAdminModal()" aria-label="Cerrar">✕</button>
       </div>
-      <p class="modal-desc">Actualiza los datos o reemplaza el retrato principal.</p>
+      <p class="modal-desc">Update the data or replace the main portrait.</p>
 
       <form class="form-stack" onsubmit="saveAdminChanges(event)">
         <div class="field-wrap">
-          <label>Handle superior</label>
+          <label>Superior Handle</label>
           <input type="text" id="aHandle" required />
         </div>
         <div class="field-wrap">
-          <label>Nombre completo</label>
+          <label>Full Name</label>
           <input type="text" id="aName" required />
         </div>
         <div class="field-wrap">
-          <label>Título / Especialidad</label>
+          <label>Title / Specialty</label>
           <input type="text" id="aRole" required />
         </div>
         <div class="field-wrap">
-          <label>Teléfono</label>
+          <label>Phone</label>
           <input type="tel" id="aPhone" required />
         </div>
         <div class="field-wrap">
-          <label>Correo electrónico</label>
+          <label>Email</label>
           <input type="email" id="aEmail" required />
         </div>
         <div class="field-wrap">
@@ -811,16 +811,16 @@
           <input type="text" id="aInstagram" required />
         </div>
         <div class="field-wrap">
-          <label>Sitio web</label>
+          <label>Website</label>
           <input type="text" id="aWeb" required />
         </div>
         <div class="field-wrap">
-          <label>Fotografía (URL o archivo local)</label>
+          <label>Photography (URL or local file)</label>
           <input type="text" id="aPhotoUrl" />
           <input type="file" id="aPhotoFile" accept="image/*" style="font-size:0.78rem;margin-top:4px;" onchange="handlePhotoFile(event)" />
         </div>
         <button type="submit" class="btn-book-taupe" style="margin-top:4px;">
-          GUARDAR CAMBIOS
+          SAVE CHANGES
         </button>
       </form>
     </div>
