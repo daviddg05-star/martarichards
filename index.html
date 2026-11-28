@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Marta Richards — Life and Wellbeing Coach</title>
+  <link rel="icon" type="image/png" href="img/icon-mr.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -119,7 +120,6 @@
     /* Fotografía editorial principal */
     .hero-photo-card {
       width: 100%;
-      aspect-ratio: 16 / 10.2;
       border-radius: 6px;
       overflow: hidden;
       background-color: #DCDAD5;
@@ -136,10 +136,31 @@
       display: block;
     }
 
-    /* Cabecera tipográfica */
+    /* Cabecera con logotipo SVG y texto editorial */
     .editorial-header {
       text-align: center;
       padding: 30px 12px 26px;
+    }
+
+    .client-logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .client-logo-svg {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      max-height: 68px;
+      object-fit: contain;
+      display: block;
+      transition: filter 0.3s ease;
+    }
+
+    body.dark-mode .client-logo-svg {
+      filter: brightness(0) invert(1);
     }
 
     .client-name {
@@ -578,16 +599,25 @@
     <div class="hero-photo-card">
       <img
         id="displayPhoto"
-        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85"
+        src="img/Marta-richards.jpg"
         alt="Marta Richards - Life and Wellbeing Coach"
         onerror="this.src='https://placehold.co/800x510/EAE8E4/7B7167?text=MARTA+RICHARDS'"
       />
     </div>
 
-    <!-- Encabezado Tipográfico Editorial -->
+    <!-- Encabezado con Logotipo SVG -->
     <section class="editorial-header">
-      <h1 class="client-name" id="displayName">MARTA RICHARDS</h1>
-      <p class="client-role" id="displayRole">Life and Wellbeing Coach</p>
+      <div class="client-logo-wrap">
+        <img
+          id="displayLogo"
+          src="img/Marta-richards.svg"
+          alt="Marta Richards"
+          class="client-logo-svg"
+          onerror="this.style.display='none'; document.getElementById('displayNameFallback').style.display='block';"
+        />
+        <h1 class="client-name" id="displayNameFallback" style="display: none;">MARTA RICHARDS</h1>
+      </div>
+      
 
       <p class="client-bio" id="displayBio">
         Helping you transform from<br />
@@ -839,7 +869,7 @@
       linkedin: "in/coachmartarichards",
       instagram: "@coachmartarichards",
       web: "www.martarichards.com",
-      photoUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85",
+      photoUrl: "img/Marta-richards.jpg",
       bioPlain: "Helping you transform from the inside out through mindset, wellbeing and leadership to move forward with confidence."
     };
 
@@ -1214,7 +1244,7 @@
         showToast("Abriendo cliente de correo...");
       } finally {
         btn.disabled = false;
-        btn.textContent = "ENVIAR SOLICITUD";
+        btn.textContent = "SEND REQUEST";
       }
     }
 
@@ -1321,7 +1351,7 @@
 
     function applyDataToDOM() {
       document.getElementById("displayHandle").textContent = cardData.handle;
-      document.getElementById("displayName").textContent = cardData.name;
+      document.getElementById("displayNameFallback").textContent = cardData.name;
       document.getElementById("displayRole").textContent = cardData.role;
       document.getElementById("displayPhone").textContent = cardData.phone;
       document.getElementById("displayEmail").textContent = cardData.email;
