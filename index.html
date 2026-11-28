@@ -591,7 +591,7 @@
           <path d="M2 12h2"/><path d="M20 12h2"/>
           <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
         </svg>
-        <span id="themeLabel">Claro</span>
+        <span id="themeLabel">Light</span>
       </button>
     </header>
 
@@ -1231,7 +1231,7 @@
     document.getElementById("themeToggle").addEventListener("click", () => {
       document.body.classList.toggle("dark-mode");
       const isDark = document.body.classList.contains("dark-mode");
-      document.getElementById("themeLabel").textContent = isDark ? "Oscuro" : "Claro";
+      document.getElementById("themeLabel").textContent = isDark ? "Dark" : "Light";
 
       const stroke = document.getElementById("underlineStroke");
       if (stroke) stroke.setAttribute("stroke", isDark ? "#F4F3F1" : "#1A1918");
