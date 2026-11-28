@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marta Richards — Life and Wellbeing Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #F2F2F0;
+      --bg-pill-muted: #E4E3E0;
+      --bg-card: #FFFFFF;
+      --bg-icon-box: #EFECE9;
+      --taupe-primary: #7B7167;
+      --taupe-hover: #675E55;
+      --text-primary: #1A1918;
+      --text-secondary: #4A4845;
+      --text-serif-muted: #6E6B67;
+      --text-footer: #8C8985;
+      --border-subtle: rgba(26, 25, 24, 0.06);
+      --shadow-card: 0 2px 10px rgba(26, 25, 24, 0.03);
+      --modal-bg: #FFFFFF;
+      --input-bg: #F7F7F5;
+      --input-border: #DCDAD5;
+    }
+
+    body.dark-mode {
+      --bg-page: #1C1B1A;
+      --bg-pill-muted: #2A2826;
+      --bg-card: #252321;
+      --bg-icon-box: #322F2C;
+      --taupe-primary: #8C8075;
+      --taupe-hover: #9E9185;
+      --text-primary: #F4F3F1;
+      --text-secondary: #C8C4BE;
+      --text-serif-muted: #A9A49E;
+      --text-footer: #7D7974;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --modal-bg: #252321;
+      --input-bg: #1C1B1A;
+      --input-border: #3D3A37;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px 36px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .handle-badge {
+      background-color: var(--bg-pill-muted);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 6px;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.25s ease;
+    }
+
+    .theme-btn {
+      background-color: var(--taupe-primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background-color: var(--taupe-hover);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Fotografía editorial principal */
+    .hero-photo-card {
+      width: 100%;
+      aspect-ratio: 16 / 10.2;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: #DCDAD5;
+      border-bottom: 4px solid var(--taupe-primary);
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .hero-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    /* Cabecera tipográfica */
+    .editorial-header {
+      text-align: center;
+      padding: 30px 12px 26px;
+    }
+
+    .client-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.05rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .client-role {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .client-bio {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.06rem;
+      font-weight: 400;
+      line-height: 1.48;
+      color: var(--text-serif-muted);
+      max-width: 345px;
+      margin: 22px auto 0;
+    }
+
+    .hand-underline {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .hand-underline svg {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: -6px;
+      width: calc(100% + 8px);
+      height: 8px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    /* Lista de 5 tarjetas de contacto */
+    .contact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 24px;
+    }
+
+    .contact-row {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .contact-row:hover {
+      transform: translateY(-1px);
+      border-color: rgba(123, 113, 103, 0.35);
+      box-shadow: 0 6px 16px rgba(26, 25, 24, 0.06);
+    }
+
+    .row-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background-color: var(--bg-icon-box);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--taupe-primary);
+    }
+
+    .row-text {
+      font-size: 0.94rem;
+      font-weight: 400;
+      color: var(--text-primary);
+      letter-spacing: 0.005em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Botones de acción inferiores */
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .btn-save-vcf {
+      width: 100%;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 15px 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-save-vcf:hover {
+      border-color: var(--taupe-primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-book-taupe {
+      width: 100%;
+      background-color: var(--taupe-primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 16px 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(123, 113, 103, 0.24);
+      transition: background-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .btn-book-taupe:hover {
+      background-color: var(--taupe-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-book-taupe:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .qr-split-group {
+      display: flex;
+      background-color: var(--bg-pill-muted);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-muted-action {
+      flex: 1;
+      background-color: var(--bg-pill-muted);
+      color: var(--text-primary);
+      border: none;
+      border-radius: 8px;
+      padding: 14px 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.18s ease;
+    }
+
+    .qr-split-group .btn-muted-action {
+      border-radius: 0;
+    }
+
+    .btn-qr-preview {
+      background-color: var(--bg-pill-muted);
+      color: var(--taupe-primary);
+      border: none;
+      border-left: 1px solid var(--border-subtle);
+      padding: 0 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-qr-preview:hover,
+    .btn-muted-action:hover {
+      opacity: 0.84;
+    }
+
+    /* Pie de página */
+    .footer-note {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--text-footer);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .admin-link {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--taupe-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .admin-link.visible {
+      display: inline-block;
+    }
+
+    /* Modales (Consulta, QR y Admin Oculto) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 19, 18, 0.65);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: modalFade 0.2s ease;
+    }
+
+    @keyframes modalFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-box {
+      background-color: var(--modal-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 410px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      background: var(--bg-pill-muted);
+      border: none;
+      color: var(--text-primary);
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-wrap label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .field-wrap input,
+    .field-wrap textarea {
+      background-color: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-wrap input:focus,
+    .field-wrap textarea:focus {
+      outline: none;
+      border-color: var(--taupe-primary);
+    }
+
+    /* Vista previa de QR dentro del modal */
+    .qr-preview-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: 6px;
+    }
+
+    .qr-card-frame {
+      background: #FFFFFF;
+      padding: 16px;
+      border-radius: 12px;
+      border: 2px solid var(--taupe-primary);
+      margin: 10px 0 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    #qrCanvas {
+      display: block;
+      width: 200px;
+      height: 200px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(70px);
+      background-color: #1A1918;
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transition: all 0.28s ease;
+      z-index: 200;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    body.dark-mode .toast {
+      background-color: var(--taupe-primary);
+      color: #FFFFFF;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <!-- Barra Superior -->
+    <header class="top-bar">
+      <div class="handle-badge" id="handleTrigger" title="Marta Richards">
+        <span id="displayHandle">@coachmartarichards</span>
+      </div>
+
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Cambiar tema">
+        <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2"/><path d="M12 20v2"/>
+          <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+          <path d="M2 12h2"/><path d="M20 12h2"/>
+          <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+        </svg>
+        <span id="themeLabel">Claro</span>
+      </button>
+    </header>
+
+    <!-- Fotografía Principal -->
+    <div class="hero-photo-card">
+      <img
+        id="displayPhoto"
+        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85"
+        alt="Marta Richards - Life and Wellbeing Coach"
+        onerror="this.src='https://placehold.co/800x510/EAE8E4/7B7167?text=MARTA+RICHARDS'"
+      />
+    </div>
+
+    <!-- Encabezado Tipográfico Editorial -->
+    <section class="editorial-header">
+      <h1 class="client-name" id="displayName">MARTA RICHARDS</h1>
+      <p class="client-role" id="displayRole">Life and Wellbeing Coach</p>
+
+      <p class="client-bio" id="displayBio">
+        Helping you transform from<br />
+        the inside out through mindset, wellbeing and<br />
+        leadership to move forward with
+        <span class="hand-underline">confidence.<svg viewBox="0 0 110 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 5.5C32 2.2 76 1.8 108 5.2" stroke="#1A1918" stroke-width="1.35" stroke-linecap="round" id="underlineStroke"/></svg></span>
+      </p>
+    </section>
+
+    <!-- 5 Tarjetas de Contacto -->
+    <section class="contact-stack">
+      <!-- 1. Teléfono -->
+      <a class="contact-row" id="linkPhone" href="tel:+447555278722">
+        <div class="row-icon-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1.003 1.003 0 0 1 1.01-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+          </svg>
+        </div>
+        <span class="row-text" id="displayPhone">+(44) 755 527 8722</span>
+      </a>
+
+      <!-- 2. Correo Electrónico (abre pop-up de contacto) -->
+      <button type="button" class="contact-row" onclick="openConsultModal('Direct Inquiry')">
+        <div class="row-icon-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </div>
+        <span class="row-text" id="displayEmail">hello@martarichards.com</span>
+      </button>
+
+      <!-- 3. LinkedIn -->
+      <a class="contact-row" id="linkLinkedin" href="https://www.linkedin.com/in/coachmartarichards" target="_blank" rel="noopener">
+        <div class="row-icon-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+        </div>
+        <span class="row-text" id="displayLinkedin">in/coachmartarichards</span>
+      </a>
+
+      <!-- 4. Instagram -->
+      <a class="contact-row" id="linkInstagram" href="https://www.instagram.com/coachmartarichards" target="_blank" rel="noopener">
+        <div class="row-icon-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+          </svg>
+        </div>
+        <span class="row-text" id="displayInstagram">@coachmartarichards</span>
+      </a>
+
+      <!-- 5. Sitio Web -->
+      <a class="contact-row" id="linkWeb" href="https://www.martarichards.com" target="_blank" rel="noopener">
+        <div class="row-icon-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <span class="row-text" id="displayWeb">www.martarichards.com</span>
+      </a>
+    </section>
+
+    <!-- Botones de Acción Inferiores -->
+    <section class="actions-stack">
+      <!-- 1. Guardar Contacto (.VCF) -->
+      <button type="button" class="btn-save-vcf" onclick="downloadVCard()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        GUARDAR CONTACTO (.VCF)
+      </button>
+
+      <!-- 2. Book a Free Introductory Consultation -->
+      <button type="button" class="btn-book-taupe" onclick="openConsultModal('Free Introductory Consultation')">
+        BOOK A FREE INTRODUCTORY CONSULTATION
+      </button>
+
+      <!-- 3. Fila de 2 botones: Descargar QR (+ vista rápida) y Compartir -->
+      <div class="bottom-grid">
+        <div class="qr-split-group">
+          <button type="button" class="btn-muted-action" onclick="downloadQR()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            DESCARGAR QR
+          </button>
+          <button type="button" class="btn-qr-preview" onclick="openQrModal()" title="Ver código QR en pantalla" aria-label="Ver código QR">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+              <path d="M14 14h3v3h-3z"/><path d="M18 18h3v3h-3z"/><path d="M14 20h2"/><path d="M20 14v2"/>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="btn-muted-action" onclick="shareCard()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          COMPARTIR
+        </button>
+      </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer class="footer-note">
+      <span>© 2026 Daimon Studio</span>
+      <button type="button" class="admin-link" id="adminEditBtn" onclick="openAdminModal()">Editar</button>
+    </footer>
+  </div>
+
+  <!-- POP-UP CONSULTA INTRODUCTORIA / CONTACTO -->
+  <div class="modal-backdrop" id="consultModal" onclick="if(event.target===this) closeConsultModal()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h2 class="modal-title">Book a Free Introductory Consultation</h2>
+        <button type="button" class="modal-close" onclick="closeConsultModal()" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="modal-desc">
+        Complete your details below and Marta Richards will reply directly from <strong>hello@martarichards.com</strong>.
+      </p>
+
+      <form class="form-stack" id="consultForm" onsubmit="submitConsultForm(event)">
+        <div class="field-wrap">
+          <label for="fName">Nombre *</label>
+          <input type="text" id="fName" name="Nombre" placeholder="Your full name" required />
+        </div>
+
+        <div class="field-wrap">
+          <label for="fPhone">Teléfono *</label>
+          <input type="tel" id="fPhone" name="Telefono" placeholder="+(44) 700 000 0000" required />
+        </div>
+
+        <div class="field-wrap">
+          <label for="fEmail">Email *</label>
+          <input type="email" id="fEmail" name="Email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="field-wrap">
+          <label for="fSubject">Asunto / Objetivo *</label>
+          <input type="text" id="fSubject" name="Asunto" value="Free Introductory Consultation" required />
+        </div>
+
+        <div class="field-wrap">
+          <label for="fMessage">Mensaje *</label>
+          <textarea id="fMessage" name="Mensaje" rows="3" placeholder="Tell me briefly about your goals and preferred availability..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-book-taupe" id="btnSubmitConsult" style="margin-top:4px;">
+          ENVIAR SOLICITUD
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CÓDIGO QR VCARD 3.0 -->
+  <div class="modal-backdrop" id="qrModal" onclick="if(event.target===this) closeQrModal()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h2 class="modal-title">Scan Contact QR</h2>
+        <button type="button" class="modal-close" onclick="closeQrModal()" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="qr-preview-body">
+        <p class="modal-desc" style="margin-bottom:6px;">
+          Point your phone camera at this QR code to save <strong>Marta Richards</strong> directly to your contacts.
+        </p>
+        <div class="qr-card-frame">
+          <canvas id="qrCanvas" width="220" height="220"></canvas>
+        </div>
+        <button type="button" class="btn-book-taupe" onclick="downloadQR()">
+          DESCARGAR QR EN PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ADMIN OCULTO (?admin=1 o 5 clics en @coachmartarichards) -->
+  <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeAdminModal()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h2 class="modal-title">Editar Tarjeta</h2>
+        <button type="button" class="modal-close" onclick="closeAdminModal()" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="modal-desc">Actualiza los datos o reemplaza el retrato principal.</p>
+
+      <form class="form-stack" onsubmit="saveAdminChanges(event)">
+        <div class="field-wrap">
+          <label>Handle superior</label>
+          <input type="text" id="aHandle" required />
+        </div>
+        <div class="field-wrap">
+          <label>Nombre completo</label>
+          <input type="text" id="aName" required />
+        </div>
+        <div class="field-wrap">
+          <label>Título / Especialidad</label>
+          <input type="text" id="aRole" required />
+        </div>
+        <div class="field-wrap">
+          <label>Teléfono</label>
+          <input type="tel" id="aPhone" required />
+        </div>
+        <div class="field-wrap">
+          <label>Correo electrónico</label>
+          <input type="email" id="aEmail" required />
+        </div>
+        <div class="field-wrap">
+          <label>LinkedIn (ej: in/coachmartarichards)</label>
+          <input type="text" id="aLinkedin" required />
+        </div>
+        <div class="field-wrap">
+          <label>Instagram (ej: @coachmartarichards)</label>
+          <input type="text" id="aInstagram" required />
+        </div>
+        <div class="field-wrap">
+          <label>Sitio web</label>
+          <input type="text" id="aWeb" required />
+        </div>
+        <div class="field-wrap">
+          <label>Fotografía (URL o archivo local)</label>
+          <input type="text" id="aPhotoUrl" />
+          <input type="file" id="aPhotoFile" accept="image/*" style="font-size:0.78rem;margin-top:4px;" onchange="handlePhotoFile(event)" />
+        </div>
+        <button type="submit" class="btn-book-taupe" style="margin-top:4px;">
+          GUARDAR CAMBIOS
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_DATA = {
+      handle: "@coachmartarichards",
+      name: "MARTA RICHARDS",
+      fullName: "Marta Richards",
+      role: "Life and Wellbeing Coach",
+      phone: "+(44) 755 527 8722",
+      email: "hello@martarichards.com",
+      linkedin: "in/coachmartarichards",
+      instagram: "@coachmartarichards",
+      web: "www.martarichards.com",
+      photoUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85",
+      bioPlain: "Helping you transform from the inside out through mindset, wellbeing and leadership to move forward with confidence."
+    };
+
+    let cardData = { ...DEFAULT_DATA };
+
+    function buildVCard3() {
+      const cleanPhone = cardData.phone.replace(/[^+\d]/g, "");
+      const webUrl = cardData.web.startsWith("http") ? cardData.web : `https://${cardData.web}`;
+      const igHandle = cardData.instagram.replace(/^@/, "");
+      const liPath = cardData.linkedin.replace(/^in\//, "");
+
+      return [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Richards;Marta;;;",
+        `FN:${cardData.fullName}`,
+        `ORG:${cardData.fullName} Coaching`,
+        `TITLE:${cardData.role}`,
+        `TEL;TYPE=CELL,VOICE:${cleanPhone}`,
+        `EMAIL;TYPE=PREF,INTERNET:${cardData.email}`,
+        `URL:${webUrl}`,
+        `X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/${liPath}`,
+        `X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/${igHandle}`,
+        `NOTE:${cardData.bioPlain}`,
+        "END:VCARD"
+      ].join("\r\n");
+    }
+
+    function downloadVCard() {
+      const vcf = buildVCard3();
+      const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Marta_Richards.vcf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Contacto Marta_Richards.vcf descargado");
+    }
+
+    /* =====================================================================
+       GENERADOR QR NATIVO (SIN DEPENDENCIAS EXTERNAS)
+       ===================================================================== */
+    const QR = (() => {
+      const EXP = new Array(256), LOG = new Array(256);
+      for (let i = 0; i < 8; i++) EXP[i] = 1 << i;
+      for (let i = 8; i < 256; i++) EXP[i] = EXP[i - 4] ^ EXP[i - 5] ^ EXP[i - 6] ^ EXP[i - 8];
+      for (let i = 0; i < 255; i++) LOG[EXP[i]] = i;
+
+      function gmul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[(LOG[a] + LOG[b]) % 255];
+      }
+
+      function polyMul(p1, p2) {
+        const res = new Array(p1.length + p2.length - 1).fill(0);
+        for (let i = 0; i < p1.length; i++)
+          for (let j = 0; j < p2.length; j++)
+            res[i + j] ^= gmul(p1[i], p2[j]);
+        return res;
+      }
+
+      function polyMod(dividend, divisor) {
+        const res = dividend.slice();
+        for (let i = 0; i <= dividend.length - divisor.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 1; j < divisor.length; j++) {
+              res[i + j] ^= gmul(divisor[j], coef);
+            }
+          }
+        }
+        return res.slice(dividend.length - divisor.length + 1);
+      }
+
+      function genPoly(deg) {
+        let p = [1];
+        for (let i = 0; i < deg; i++) p = polyMul(p, [1, EXP[i]]);
+        return p;
+      }
+
+      const VERSIONS = [
+        null,
+        { size: 21, ecPerBlock: 10, blocks: [[1, 16]] },
+        { size: 25, ecPerBlock: 16, blocks: [[1, 28]] },
+        { size: 29, ecPerBlock: 26, blocks: [[1, 44]] },
+        { size: 33, ecPerBlock: 18, blocks: [[2, 32]] },
+        { size: 37, ecPerBlock: 24, blocks: [[2, 43]] },
+        { size: 41, ecPerBlock: 16, blocks: [[4, 27]] },
+        { size: 45, ecPerBlock: 18, blocks: [[4, 31]] },
+        { size: 49, ecPerBlock: 22, blocks: [[2, 38], [2, 39]] },
+        { size: 53, ecPerBlock: 22, blocks: [[3, 36], [2, 37]] },
+        { size: 57, ecPerBlock: 26, blocks: [[4, 43], [1, 44]] },
+        { size: 61, ecPerBlock: 30, blocks: [[1, 50], [4, 51]] },
+        { size: 65, ecPerBlock: 22, blocks: [[6, 36], [2, 37]] },
+        { size: 69, ecPerBlock: 22, blocks: [[8, 37], [1, 38]] },
+        { size: 73, ecPerBlock: 24, blocks: [[4, 40], [5, 41]] },
+        { size: 77, ecPerBlock: 24, blocks: [[5, 41], [5, 42]] }
+      ];
+
+      const ALIGN_POS = [
+        [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+        [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70]
+      ];
+
+      function encode(text) {
+        const bytes = new TextEncoder().encode(text);
+        let ver = 1;
+        for (; ver < VERSIONS.length; ver++) {
+          const cap = VERSIONS[ver].blocks.reduce((s, b) => s + b[0] * b[1], 0);
+          const headerBytes = ver < 10 ? 2 : 3;
+          if (bytes.length + headerBytes <= cap) break;
+        }
+        if (ver >= VERSIONS.length) ver = VERSIONS.length - 1;
+
+        const spec = VERSIONS[ver];
+        const dataCap = spec.blocks.reduce((s, b) => s + b[0] * b[1], 0);
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, ver < 10 ? 8 : 16);
+        for (const b of bytes) pushBits(b, 8);
+        pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const codewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let v = 0;
+          for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+          codewords.push(v);
+        }
+        const pads = [0xEC, 0x11];
+        let pIdx = 0;
+        while (codewords.length < dataCap) {
+          codewords.push(pads[pIdx++ % 2]);
+        }
+
+        const dataBlocks = [], ecBlocks = [];
+        const gp = genPoly(spec.ecPerBlock);
+        let offset = 0;
+        for (const [count, len] of spec.blocks) {
+          for (let b = 0; b < count; b++) {
+            const slice = codewords.slice(offset, offset + len);
+            offset += len;
+            dataBlocks.push(slice);
+            const padded = slice.concat(new Array(spec.ecPerBlock).fill(0));
+            ecBlocks.push(polyMod(padded, gp));
+          }
+        }
+
+        const interleaved = [];
+        const maxDataLen = Math.max(...dataBlocks.map(b => b.length));
+        for (let i = 0; i < maxDataLen; i++)
+          for (const b of dataBlocks) if (i < b.length) interleaved.push(b[i]);
+        for (let i = 0; i < spec.ecPerBlock; i++)
+          for (const b of ecBlocks) interleaved.push(b[i]);
+
+        const n = spec.size;
+        const grid = Array.from({ length: n }, () => new Array(n).fill(null));
+        const reserved = Array.from({ length: n }, () => new Array(n).fill(false));
+
+        const setMod = (r, c, val, res = true) => {
+          if (r >= 0 && r < n && c >= 0 && c < n) {
+            grid[r][c] = val ? 1 : 0;
+            if (res) reserved[r][c] = true;
+          }
+        };
+
+        const drawFinder = (r, c) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+              const inCenter = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+              setMod(r + dr, c + dc, inBox && (onBorder || inCenter));
+            }
+          }
+        };
+
+        drawFinder(0, 0);
+        drawFinder(0, n - 7);
+        drawFinder(n - 7, 0);
+
+        const ap = ALIGN_POS[ver];
+        for (const r of ap) {
+          for (const c of ap) {
+            if (reserved[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                setMod(r + dr, c + dc, dark);
+              }
+            }
+          }
+        }
+
+        for (let i = 8; i < n - 8; i++) {
+          setMod(6, i, i % 2 === 0);
+          setMod(i, 6, i % 2 === 0);
+        }
+
+        for (let i = 0; i < 9; i++) {
+          if (!reserved[8][i]) reserved[8][i] = true;
+          if (!reserved[i][8]) reserved[i][8] = true;
+        }
+        for (let i = 0; i < 8; i++) {
+          reserved[8][n - 1 - i] = true;
+          reserved[n - 1 - i][8] = true;
+        }
+        setMod(n - 8, 8, 1);
+
+        if (ver >= 7) {
+          for (let i = 0; i < 6; i++)
+            for (let j = 0; j < 3; j++) {
+              reserved[i][n - 11 + j] = true;
+              reserved[n - 11 + j][i] = true;
+            }
+        }
+
+        const stream = [];
+        for (const cw of interleaved)
+          for (let b = 7; b >= 0; b--) stream.push((cw >> b) & 1);
+
+        let bitIdx = 0;
+        let up = true;
+        for (let col = n - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < n; step++) {
+            const r = up ? n - 1 - step : step;
+            for (let dc = 0; dc < 2; dc++) {
+              const c = col - dc;
+              if (!reserved[r][c]) {
+                const raw = bitIdx < stream.length ? stream[bitIdx++] : 0;
+                const masked = ((r + c) % 2 === 0) ? (raw ^ 1) : raw;
+                grid[r][c] = masked;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        const fmt = 0x5412;
+        const fmtCoords1 = [
+          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+        ];
+        const fmtCoords2 = [
+          [n - 1, 8], [n - 2, 8], [n - 3, 8], [n - 4, 8], [n - 5, 8], [n - 6, 8], [n - 7, 8],
+          [8, n - 8], [8, n - 7], [8, n - 6], [8, n - 5], [8, n - 4], [8, n - 3], [8, n - 2], [8, n - 1]
+        ];
+        for (let i = 0; i < 15; i++) {
+          const bit = (fmt >> (14 - i)) & 1;
+          grid[fmtCoords1[i][0]][fmtCoords1[i][1]] = bit;
+          grid[fmtCoords2[i][0]][fmtCoords2[i][1]] = bit;
+        }
+
+        return grid;
+      }
+
+      return { encode };
+    })();
+
+    function renderQR() {
+      const canvas = document.getElementById("qrCanvas");
+      const ctx = canvas.getContext("2d");
+      const matrix = QR.encode(buildVCard3());
+      const count = matrix.length;
+      const size = canvas.width;
+      const cell = size / count;
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.fillStyle = "#1A1918";
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (matrix[r][c] === 1) {
+            ctx.fillRect(
+              Math.floor(c * cell),
+              Math.floor(r * cell),
+              Math.ceil(cell),
+              Math.ceil(cell)
+            );
+          }
+        }
+      }
+    }
+
+    function downloadQR() {
+      renderQR();
+      const canvas = document.getElementById("qrCanvas");
+      const link = document.createElement("a");
+      link.download = "QR_Marta_Richards.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Código QR descargado en PNG");
+    }
+
+    function openQrModal() {
+      renderQR();
+      document.getElementById("qrModal").classList.add("open");
+    }
+
+    function closeQrModal() {
+      document.getElementById("qrModal").classList.remove("open");
+    }
+
+    /* =====================================================================
+       POP-UP CONSULTA INTRODUCTORIA GRATUITA
+       ===================================================================== */
+    function openConsultModal(defaultSubject) {
+      if (defaultSubject) {
+        document.getElementById("fSubject").value = defaultSubject;
+      }
+      document.getElementById("consultModal").classList.add("open");
+    }
+
+    function closeConsultModal() {
+      document.getElementById("consultModal").classList.remove("open");
+    }
+
+    async function submitConsultForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitConsult");
+      const name = document.getElementById("fName").value.trim();
+      const phone = document.getElementById("fPhone").value.trim();
+      const email = document.getElementById("fEmail").value.trim();
+      const subject = document.getElementById("fSubject").value.trim();
+      const message = document.getElementById("fMessage").value.trim();
+
+      btn.disabled = true;
+      btn.textContent = "ENVIANDO...";
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${cardData.email}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `[Consultation Request] ${subject} — ${name}`,
+            _replyto: email,
+            _template: "table",
+            Nombre: name,
+            Telefono: phone,
+            Email: email,
+            Asunto: subject,
+            Mensaje: message
+          })
+        });
+
+        if (res.ok) {
+          document.getElementById("consultForm").reset();
+          closeConsultModal();
+          showToast("Solicitud enviada a Marta Richards");
+        } else {
+          throw new Error("Fallback mailto");
+        }
+      } catch (err) {
+        const bodyText = encodeURIComponent(
+          `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n\nMessage:\n${message}`
+        );
+        window.location.href = `mailto:${cardData.email}?subject=${encodeURIComponent(subject)}&body=${bodyText}`;
+        closeConsultModal();
+        showToast("Abriendo cliente de correo...");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "ENVIAR SOLICITUD";
+      }
+    }
+
+    /* =====================================================================
+       COMPARTIR & MODO CLARO/OSCURO
+       ===================================================================== */
+    async function shareCard() {
+      const shareData = {
+        title: `${cardData.fullName} — ${cardData.role}`,
+        text: `${cardData.fullName} | ${cardData.role}`,
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (e) {}
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("Enlace copiado al portapapeles");
+      }
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      document.getElementById("themeLabel").textContent = isDark ? "Oscuro" : "Claro";
+
+      const stroke = document.getElementById("underlineStroke");
+      if (stroke) stroke.setAttribute("stroke", isDark ? "#F4F3F1" : "#1A1918");
+
+      const icon = document.getElementById("themeIcon");
+      icon.innerHTML = isDark
+        ? '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
+    });
+
+    /* =====================================================================
+       EDICIÓN PRIVADA (?admin=1 O 5 CLICS EN @coachmartarichards)
+       ===================================================================== */
+    function checkAdminAccess() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "1") {
+        document.getElementById("adminEditBtn").classList.add("visible");
+      }
+    }
+
+    let handleClicks = 0;
+    let handleTimer = null;
+    document.getElementById("handleTrigger").addEventListener("click", () => {
+      handleClicks++;
+      clearTimeout(handleTimer);
+      handleTimer = setTimeout(() => { handleClicks = 0; }, 1500);
+      if (handleClicks >= 5) {
+        handleClicks = 0;
+        document.getElementById("adminEditBtn").classList.add("visible");
+        openAdminModal();
+      }
+    });
+
+    function openAdminModal() {
+      document.getElementById("aHandle").value = cardData.handle;
+      document.getElementById("aName").value = cardData.name;
+      document.getElementById("aRole").value = cardData.role;
+      document.getElementById("aPhone").value = cardData.phone;
+      document.getElementById("aEmail").value = cardData.email;
+      document.getElementById("aLinkedin").value = cardData.linkedin;
+      document.getElementById("aInstagram").value = cardData.instagram;
+      document.getElementById("aWeb").value = cardData.web;
+      document.getElementById("aPhotoUrl").value = cardData.photoUrl;
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function handlePhotoFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("aPhotoUrl").value = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAdminChanges(e) {
+      e.preventDefault();
+      cardData.handle = document.getElementById("aHandle").value.trim();
+      cardData.name = document.getElementById("aName").value.trim().toUpperCase();
+      cardData.fullName = cardData.name.replace(/\b\w+/g, w => w[0] + w.slice(1).toLowerCase());
+      cardData.role = document.getElementById("aRole").value.trim();
+      cardData.phone = document.getElementById("aPhone").value.trim();
+      cardData.email = document.getElementById("aEmail").value.trim();
+      cardData.linkedin = document.getElementById("aLinkedin").value.trim();
+      cardData.instagram = document.getElementById("aInstagram").value.trim();
+      cardData.web = document.getElementById("aWeb").value.trim();
+      cardData.photoUrl = document.getElementById("aPhotoUrl").value.trim();
+
+      applyDataToDOM();
+      closeAdminModal();
+      showToast("Tarjeta actualizada");
+    }
+
+    function applyDataToDOM() {
+      document.getElementById("displayHandle").textContent = cardData.handle;
+      document.getElementById("displayName").textContent = cardData.name;
+      document.getElementById("displayRole").textContent = cardData.role;
+      document.getElementById("displayPhone").textContent = cardData.phone;
+      document.getElementById("displayEmail").textContent = cardData.email;
+      document.getElementById("displayLinkedin").textContent = cardData.linkedin;
+      document.getElementById("displayInstagram").textContent = cardData.instagram;
+      document.getElementById("displayWeb").textContent = cardData.web;
+      document.getElementById("displayPhoto").src = cardData.photoUrl;
+
+      const cleanDigits = cardData.phone.replace(/\D/g, "");
+      document.getElementById("linkPhone").href = `tel:+${cleanDigits}`;
+
+      const liSlug = cardData.linkedin.replace(/^in\//, "");
+      document.getElementById("linkLinkedin").href = `https://www.linkedin.com/in/${liSlug}`;
+
+      const igSlug = cardData.instagram.replace(/^@/, "");
+      document.getElementById("linkInstagram").href = `https://www.instagram.com/${igSlug}`;
+
+      const webHref = cardData.web.startsWith("http") ? cardData.web : `https://${cardData.web}`;
+      document.getElementById("linkWeb").href = webHref;
+
+      renderQR();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // Inicialización
+    checkAdminAccess();
+    renderQR();
+  </script>
+</body>
+</html>
